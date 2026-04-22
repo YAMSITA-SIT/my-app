@@ -1,0 +1,253 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Yu Gothic", "Meiryo", sans-serif;
+  background: linear-gradient(135deg, #74ebd5, #9face6);
+  min-height: 100vh;
+  padding: 24px;
+}
+
+.app {
+  max-width: 900px;
+  margin: 30px auto;
+  background: #ffffff;
+  border-radius: 24px;
+  padding: 32px;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+}
+
+.app-header h1 {
+  margin: 0 0 10px;
+  font-size: 56px;
+}
+
+.app-header p {
+  margin: 0 0 28px;
+  color: #666;
+  font-size: 22px;
+}
+
+.input-area {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 120px;
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+#taskInput,
+#deadlineInput {
+  width: 100%;
+  padding: 18px 20px;
+  border: none;
+  border-radius: 16px;
+  background: #f1f3f8;
+  font-size: 18px;
+}
+
+#taskInput:focus,
+#deadlineInput:focus {
+  outline: 2px solid #6c7bff;
+  background: #fff;
+}
+
+#addBtn {
+  width: 100%;
+  padding: 18px 20px;
+  border: none;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #6c7bff, #4f8cff);
+  color: white;
+  font-size: 22px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+#addBtn:hover {
+  opacity: 0.92;
+}
+
+#taskList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.task-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 18px;
+  border-radius: 16px;
+  margin-bottom: 14px;
+}
+
+/* 状態ごとの基本色 */
+.task-item.todo {
+  background: #eaf6ff;
+  border-left: 8px solid #5bc0de;
+}
+
+.task-item.hold {
+  background: #fff4df;
+  border-left: 8px solid #f0ad4e;
+}
+
+.task-item.done {
+  background: #edf9ef;
+  border-left: 8px solid #28a745;
+}
+
+/* 締切超過でも状態色を優先 */
+.task-item.todo.overdue {
+  background: #eaf6ff;
+  border-left: 8px solid #5bc0de;
+}
+
+.task-item.hold.overdue {
+  background: #fff4df;
+  border-left: 8px solid #f0ad4e;
+}
+
+.task-item.done.overdue {
+  background: #edf9ef;
+  border-left: 8px solid #28a745;
+}
+
+/* 締切超過は文字色で目立たせる */
+.task-item.overdue .task-meta {
+  color: #dc3545;
+  font-weight: bold;
+}
+
+.task-info {
+  flex: 1;
+}
+
+.task-title {
+  font-size: 32px;
+  margin-bottom: 10px;
+  word-break: break-word;
+}
+
+.done .task-title {
+  text-decoration: line-through;
+  color: #777;
+}
+
+.task-meta {
+  font-size: 22px;
+  color: #666;
+  line-height: 1.5;
+}
+
+.task-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.task-actions button {
+  border: none;
+  border-radius: 14px;
+  padding: 14px 18px;
+  color: white;
+  font-size: 20px;
+  font-weight: bold;
+  cursor: pointer;
+  min-width: 88px;
+}
+
+.done-btn {
+  background: #2eb243;
+}
+
+.hold-btn {
+  background: #e8a737;
+}
+
+.todo-btn {
+  background: #5bbfe0;
+}
+
+.delete-btn {
+  background: #ff5f7a;
+}
+
+.empty-message {
+  text-align: center;
+  color: #888;
+  background: #f7f9fc;
+  padding: 22px;
+  border-radius: 16px;
+  font-size: 22px;
+}
+
+@media (max-width: 900px) {
+  .app-header h1 {
+    font-size: 44px;
+  }
+
+  .task-title {
+    font-size: 26px;
+  }
+
+  .task-meta {
+    font-size: 18px;
+  }
+
+  .task-actions button {
+    font-size: 18px;
+  }
+}
+
+@media (max-width: 700px) {
+  body {
+    padding: 14px;
+  }
+
+  .app {
+    padding: 20px;
+    margin: 16px auto;
+  }
+
+  .app-header h1 {
+    font-size: 34px;
+  }
+
+  .app-header p {
+    font-size: 18px;
+  }
+
+  .input-area {
+    grid-template-columns: 1fr;
+  }
+
+  #addBtn {
+    font-size: 20px;
+  }
+
+  .task-item {
+    flex-direction: column;
+  }
+
+  .task-title {
+    font-size: 24px;
+  }
+
+  .task-meta {
+    font-size: 16px;
+  }
+
+  .task-actions {
+    width: 100%;
+  }
+
+  .task-actions button {
+    flex: 1 1 calc(50% - 10px);
+    font-size: 16px;
+  }
+}
